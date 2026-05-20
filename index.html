@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BTC Market Structure Analysis | 2026.05.20 | MASKED_N</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,300;1,8..60,400&family=IBM+Plex+Mono:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #F2EDE4;
+    --bg-card:  #FAF7F2;
+    --bg-dark:  #1C2940;
+    --navy:     #1C2940;
+    --navy-mid: #2B3F5C;
+    --gold:     #B8892A;
+    --gold-lt:  #D4A84B;
+    --red:      #8C2D35;
+    --red-lt:   #C04040;
+    --green:    #2D5A3D;
+    --green-lt: #3D7A52;
+    --amber:    #C47A2A;
+    --text:     #1C2940;
+    --text-mid: #3D4F6A;
+    --text-lt:  #6B7A8D;
+    --border:   #C8BCA8;
+    --border-lt:#DDD5C5;
+    --serif:    'Source Serif 4', 'Noto Serif', serif;
+    --sans:     'Noto Sans JP', sans-serif;
+    --mono:     'IBM Plex Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .report-header {
+    background: var(--navy);
+    color: #E8E0D0;
+    padding: 48px 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .report-header::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 360px; height: 100%;
+    background: linear-gradient(135deg, transparent 40%, rgba(184,137,42,0.12) 100%);
+    pointer-events: none;
+  }
+  .report-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold) 0%, transparent 70%);
+  }
+  .header-eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    color: var(--gold-lt);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .header-title {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    color: #F0EBE0;
+    margin-bottom: 8px;
+  }
+  .header-sub {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 300;
+    font-style: italic;
+    color: #9BAABB;
+    margin-bottom: 28px;
+  }
+  .header-meta {
+    display: flex;
+    gap: 36px;
+    flex-wrap: wrap;
+  }
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .meta-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: #6B8099;
+    text-transform: uppercase;
+  }
+  .meta-value {
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 500;
+    color: #D4C89A;
+  }
+  .meta-value.price { color: var(--gold-lt); font-size: 18px; }
+
+  /* ── VERDICT BANNER ── */
+  .verdict-banner {
+    background: var(--red);
+    color: #fff;
+    padding: 20px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .verdict-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .verdict-text {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .verdict-sub {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: rgba(255,255,255,0.65);
+    margin-top: 2px;
+  }
+  .verdict-score-wrap {
+    text-align: right;
+  }
+  .fear-score-display {
+    font-family: var(--mono);
+    font-size: 48px;
+    font-weight: 600;
+    color: #FFD580;
+    line-height: 1;
+  }
+  .fear-score-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+  }
+
+  /* ── LAYOUT ── */
+  .main-body {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 40px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .full-width { grid-column: 1 / -1; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-lt);
+    border-radius: 2px;
+    padding: 28px 32px;
+    position: relative;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--gold);
+    border-radius: 2px 0 0 2px;
+  }
+  .card.danger::before { background: var(--red); }
+  .card.positive::before { background: var(--green); }
+  .card.neutral::before { background: var(--navy-mid); }
+  .card.accent::before { background: var(--amber); }
+
+  .card-eyebrow {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: var(--text-lt);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .card-title {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 18px;
+    line-height: 1.25;
+    border-bottom: 1px solid var(--border-lt);
+    padding-bottom: 12px;
+  }
+
+  /* ── SECTION HEADING ── */
+  .section-heading {
+    font-family: var(--serif);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-lt);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+    margin-top: 8px;
+  }
+
+  /* ── INDICATOR TABLE ── */
+  .ind-table { width: 100%; border-collapse: collapse; }
+  .ind-table th {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-lt);
+    text-align: left;
+    padding: 6px 10px 6px 0;
+    border-bottom: 1px solid var(--border-lt);
+  }
+  .ind-table td {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 9px 10px 9px 0;
+    border-bottom: 1px solid var(--border-lt);
+    vertical-align: top;
+  }
+  .ind-table tr:last-child td { border-bottom: none; }
+  .ind-table .label-col {
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--text-mid);
+    font-weight: 500;
+    width: 42%;
+  }
+  .ind-table .val-col {
+    font-weight: 600;
+    color: var(--navy);
+    width: 28%;
+  }
+  .ind-table .judge-col { width: 30%; }
+
+  .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    padding: 2px 8px;
+    border-radius: 1px;
+    text-transform: uppercase;
+  }
+  .tag-bear  { background: rgba(140,45,53,0.10); color: var(--red); }
+  .tag-bull  { background: rgba(45,90,61,0.10); color: var(--green); }
+  .tag-neut  { background: rgba(28,41,64,0.08); color: var(--navy-mid); }
+  .tag-warn  { background: rgba(196,122,42,0.12); color: var(--amber); }
+  .tag-a     { background: rgba(45,90,61,0.10); color: var(--green); }
+  .tag-b     { background: rgba(196,122,42,0.12); color: var(--amber); }
+  .tag-c     { background: rgba(140,45,53,0.10); color: var(--red); }
+
+  /* ── SIGNAL LISTS ── */
+  .signal-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .signal-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-mid);
+  }
+  .signal-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    min-width: 22px;
+    padding-top: 1px;
+  }
+  .signal-num.bear { color: var(--red); }
+  .signal-num.bull { color: var(--green); }
+  .signal-body strong {
+    display: block;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+
+  /* ── SCENARIO CARDS ── */
+  .scenarios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .scenario-card {
+    border-radius: 2px;
+    padding: 22px 24px;
+    position: relative;
+  }
+  .scenario-card.bull-s  { background: rgba(45,90,61,0.06); border: 1px solid rgba(45,90,61,0.2); }
+  .scenario-card.base-s  { background: rgba(28,41,64,0.05); border: 1px solid rgba(28,41,64,0.15); }
+  .scenario-card.bear-s  { background: rgba(140,45,53,0.05); border: 1px solid rgba(140,45,53,0.2); }
+
+  .scenario-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .bull-s .scenario-label { color: var(--green); }
+  .base-s .scenario-label { color: var(--navy-mid); }
+  .bear-s .scenario-label { color: var(--red); }
+
+  .scenario-prob {
+    font-family: var(--mono);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .bull-s .scenario-prob { color: var(--green); }
+  .base-s .scenario-prob { color: var(--navy); }
+  .bear-s .scenario-prob { color: var(--red); }
+
+  .scenario-target {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    color: var(--navy);
+  }
+  .scenario-row {
+    font-size: 11.5px;
+    color: var(--text-mid);
+    margin-bottom: 5px;
+    line-height: 1.4;
+  }
+  .scenario-row span {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-lt);
+    display: block;
+    margin-bottom: 1px;
+  }
+
+  /* ── PRIORITY LIST ── */
+  .priority-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .priority-item {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 12px;
+    background: rgba(28,41,64,0.04);
+    border-radius: 1px;
+  }
+  .priority-rank {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gold);
+    text-align: center;
+  }
+  .priority-name {
+    font-size: 12.5px;
+    color: var(--navy);
+    font-weight: 500;
+  }
+  .priority-trigger {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-lt);
+    text-align: right;
+  }
+
+  /* ── BAR METER ── */
+  .meter-wrap { margin-bottom: 14px; }
+  .meter-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  .meter-name { font-size: 12px; color: var(--text-mid); }
+  .meter-val { font-family: var(--mono); font-size: 11px; color: var(--navy); }
+  .meter-bar-bg {
+    height: 5px;
+    background: var(--border-lt);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .meter-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.8s ease;
+  }
+
+  /* ── RISK RANGE ── */
+  .risk-range-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .risk-block {
+    padding: 18px 20px;
+    border-radius: 2px;
+  }
+  .risk-block.short { background: rgba(140,45,53,0.05); border: 1px solid rgba(140,45,53,0.15); }
+  .risk-block.mid   { background: rgba(196,122,42,0.05); border: 1px solid rgba(196,122,42,0.15); }
+  .risk-block.long  { background: rgba(28,41,64,0.05); border: 1px solid rgba(28,41,64,0.12); }
+  .risk-block-title {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .short .risk-block-title { color: var(--red); }
+  .mid   .risk-block-title { color: var(--amber); }
+  .long  .risk-block-title { color: var(--navy-mid); }
+  .risk-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+  .risk-row-label { font-size: 11.5px; color: var(--text-lt); }
+  .risk-row-val { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--navy); }
+
+  /* ── VULNERABILITY ── */
+  .vuln-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .vuln-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-lt);
+    background: var(--bg);
+    border-radius: 1px;
+  }
+  .vuln-axis {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-lt);
+  }
+  .vuln-state {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .vuln-judge {
+    font-size: 11px;
+    color: var(--text-lt);
+  }
+
+  /* ── DCA TABLE ── */
+  .dca-table { width: 100%; border-collapse: collapse; }
+  .dca-table th {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-lt);
+    text-align: left;
+    padding: 6px 12px 6px 0;
+    border-bottom: 2px solid var(--border);
+  }
+  .dca-table td {
+    font-size: 12.5px;
+    padding: 10px 12px 10px 0;
+    border-bottom: 1px solid var(--border-lt);
+    vertical-align: top;
+  }
+  .dca-table tr:last-child td { border-bottom: none; }
+  .dca-tranche {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gold);
+  }
+  .dca-price {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .dca-reason { color: var(--text-mid); font-size: 12px; }
+
+  /* ── DURABILITY TABLE ── */
+  .dur-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .dur-table th {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-lt);
+    padding: 6px 10px 6px 0;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    white-space: nowrap;
+  }
+  .dur-table td {
+    padding: 9px 10px 9px 0;
+    border-bottom: 1px solid var(--border-lt);
+    color: var(--text-mid);
+    vertical-align: top;
+    line-height: 1.4;
+  }
+  .dur-table .level {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+
+  /* ── CASCADE ── */
+  .cascade-chain {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .cascade-step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .cascade-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    min-width: 28px;
+  }
+  .cascade-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .cascade-line-seg {
+    width: 2px;
+    flex: 1;
+    min-height: 28px;
+    background: linear-gradient(180deg, var(--red) 0%, rgba(140,45,53,0.15) 100%);
+  }
+  .cascade-step:last-child .cascade-line-seg { display: none; }
+  .cascade-content {
+    padding-bottom: 20px;
+    flex: 1;
+  }
+  .cascade-price {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--red);
+    margin-bottom: 2px;
+  }
+  .cascade-desc { font-size: 12.5px; color: var(--text-mid); line-height: 1.45; }
+
+  /* ── CYCLE ANALYSIS ── */
+  .cycle-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .cycle-row {
+    display: grid;
+    grid-template-columns: 100px 1fr 100px;
+    gap: 10px;
+    align-items: center;
+  }
+  .cycle-row-label { font-size: 11px; color: var(--text-lt); font-family: var(--mono); }
+  .cycle-row-val   { font-size: 11px; color: var(--navy); font-family: var(--mono); font-weight: 500; text-align: right; }
+
+  /* ── EVENTS ── */
+  .event-list { display: flex; flex-direction: column; gap: 10px; }
+  .event-item {
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 1px;
+    background: rgba(28,41,64,0.04);
+  }
+  .event-date { font-family: var(--mono); font-size: 10.5px; color: var(--text-lt); }
+  .event-name { font-size: 12.5px; color: var(--navy); font-weight: 500; }
+  .event-impact-high  { background: rgba(140,45,53,0.08); }
+  .event-impact-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 1px;
+  }
+  .imp-max  { background: rgba(140,45,53,0.15); color: var(--red); }
+  .imp-high { background: rgba(196,122,42,0.15); color: var(--amber); }
+
+  /* ── FOOTER ── */
+  .report-footer {
+    background: var(--navy);
+    color: #6B8099;
+    padding: 24px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+  .footer-brand { color: var(--gold-lt); font-weight: 600; letter-spacing: 0.16em; }
+  .footer-reliability { display: flex; gap: 16px; }
+  .rel-item { display: flex; align-items: center; gap: 6px; }
+
+  /* ── INLINE DATA ── */
+  .data-inline {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--navy);
+  }
+  .text-red   { color: var(--red) !important; }
+  .text-green { color: var(--green) !important; }
+  .text-gold  { color: var(--gold) !important; }
+
+  .prose {
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--text-mid);
+  }
+  .prose strong { color: var(--navy); font-weight: 700; }
+  .prose + .prose { margin-top: 10px; }
+
+  .divider {
+    height: 1px;
+    background: var(--border-lt);
+    margin: 16px 0;
+  }
+
+  /* ── SUMMARY BOX ── */
+  .summary-box {
+    background: var(--navy);
+    color: #E8E0D0;
+    padding: 24px 28px;
+    border-radius: 2px;
+    margin-top: 4px;
+  }
+  .summary-verdict {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gold-lt);
+    margin-bottom: 10px;
+  }
+  .summary-body { font-size: 13px; line-height: 1.75; color: #A8B8C8; }
+  .summary-body strong { color: #D4C89A; }
+
+  .final-verdict-pill {
+    display: inline-block;
+    background: var(--amber);
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 1px;
+    margin-bottom: 12px;
+  }
+
+  @media print {
+    body { background: #fff; }
+    .report-header { print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="report-header">
+  <div class="header-eyebrow">Bitcoin Market Structure Analysis｜MASKED_N Research</div>
+  <div class="header-title">BTC 統合市場構造分析レポート</div>
+  <div class="header-sub">Macro · On-Chain · Derivatives Integration Report</div>
+  <div class="header-meta">
+    <div class="meta-item">
+      <div class="meta-label">Date</div>
+      <div class="meta-value">2026.05.20</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">BTC Price</div>
+      <div class="meta-value price">$76,600</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">200-day SMA</div>
+      <div class="meta-value">$81,300</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">STH Realized Price</div>
+      <div class="meta-value">$77,500</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Analyst</div>
+      <div class="meta-value">MASKED_N</div>
+    </div>
+  </div>
+</header>
+
+<!-- ── VERDICT BANNER ── -->
+<div class="verdict-banner">
+  <div>
+    <div class="verdict-label">Market Structure Judgment</div>
+    <div class="verdict-text">分配局面 ／ ベアマーケット初動移行リスク高</div>
+    <div class="verdict-sub">Distribution Phase · Elevated Bear Market Initiation Risk</div>
+  </div>
+  <div class="verdict-score-wrap">
+    <div class="fear-score-label">統合恐怖スコア</div>
+    <div class="fear-score-display">57</div>
+    <div class="fear-score-label">/ 100 — FEAR</div>
+  </div>
+</div>
+
+<!-- ── MAIN BODY ── -->
+<div class="main-body">
+
+  <!-- ■ 1 最重要指標 -->
+  <div class="card danger full-width">
+    <div class="card-eyebrow">Section 01 · Priority Indicators</div>
+    <div class="card-title">最重要指標分析（5項目すべて同方向・矛盾なし）</div>
+    <table class="ind-table">
+      <thead>
+        <tr>
+          <th>指標</th>
+          <th>現在値</th>
+          <th>判定</th>
+          <th class="label-col" style="width:40%">根拠</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="label-col">ETF 9日累計フロー</td>
+          <td class="val-col data-inline text-red">-$2,389M</td>
+          <td><span class="tag tag-bear">構造的流出</span></td>
+          <td style="font-size:12px;color:var(--text-mid)">平均-$265M/日。一時的ノイズを超えトレンド化。機関の限界的買いが機能停止</td>
+        </tr>
+        <tr>
+          <td class="label-col">Spot CVD</td>
+          <td class="val-col data-inline text-red">10日連続低下</td>
+          <td><span class="tag tag-bear">現物売り継続</span></td>
+          <td style="font-size:12px;color:var(--text-mid)">5月10日〜20日。先物ではなくスポット市場の実需売りを意味する</td>
+        </tr>
+        <tr>
+          <td class="label-col">200日SMA対比</td>
+          <td class="val-col data-inline text-red">76,600 vs 81,300</td>
+          <td><span class="tag tag-bear">-5.8%乖離</span></td>
+          <td style="font-size:12px;color:var(--text-mid)">200日SMAが上方抵抗として機能中。回復失敗継続で-20〜-40%追加下落リスク</td>
+        </tr>
+        <tr>
+          <td class="label-col">STH Realized Price対比</td>
+          <td class="val-col data-inline text-red">76,600 vs 77,500</td>
+          <td><span class="tag tag-bear">集団含み損</span></td>
+          <td style="font-size:12px;color:var(--text-mid)">STH割れ10日目。過去データでは3週間継続でカピチュレーション確率40〜55%</td>
+        </tr>
+        <tr>
+          <td class="label-col">Coinbase Premium</td>
+          <td class="val-col data-inline text-red">-0.1078%</td>
+          <td><span class="tag tag-bear">米国資本売り</span></td>
+          <td style="font-size:12px;color:var(--text-mid)">パニック水準（-0.5%以下）ではないが継続性が問題。機関リバランス売り</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ■ 2 危険シグナル TOP5 -->
+  <div class="card danger">
+    <div class="card-eyebrow">Section 02 · Risk Signals</div>
+    <div class="card-title">最重要危険シグナル TOP5</div>
+    <ul class="signal-list">
+      <li class="signal-item">
+        <div class="signal-num bear">01</div>
+        <div class="signal-body">
+          <strong>ETF 9日連続-$2,389M流出</strong>
+          機関投資家の限界的買い機能が停止。現在の価格水準を支える需要主体が不在化している
+        </div>
+      </li>
+      <li class="signal-item">
+        <div class="signal-num bear">02</div>
+        <div class="signal-body">
+          <strong>200日SMA上方乖離-5.8%継続</strong>
+          構造的トレンド転換の未完成。回復試験に失敗し続けるほど要求資金量が増大する
+        </div>
+      </li>
+      <li class="signal-item">
+        <div class="signal-num bear">03</div>
+        <div class="signal-body">
+          <strong>STH Realized Price割れ10日目</strong>
+          過去サイクルで3週間継続時のカピチュレーション確率は40〜55%。現在10日目で閾値接近中
+        </div>
+      </li>
+      <li class="signal-item">
+        <div class="signal-num bear">04</div>
+        <div class="signal-body">
+          <strong>75,000（週足20EMA）との近接</strong>
+          現在76,600。下方800の距離。割れた場合OI連鎖清算の第1トリガーとなる
+        </div>
+      </li>
+      <li class="signal-item">
+        <div class="signal-num bear">05</div>
+        <div class="signal-body">
+          <strong>Stablecoin Dominance 10.5%</strong>
+          リスクオフ継続を示す水準。底打ち局面では8%未満への低下が先行する傾向。条件未成立
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ■ 3 強気シグナル TOP5 -->
+  <div class="card positive">
+    <div class="card-eyebrow">Section 03 · Positive Signals</div>
+    <div class="card-title">最重要強気シグナル TOP5</div>
+    <ul class="signal-list">
+      <li class="signal-item">
+        <div class="signal-num bull">01</div>
+        <div class="signal-body">
+          <strong>Funding Rate 0.0056%（中立）</strong>
+          過剰なレバレッジが存在しない。OI上昇×CVD低下×Funding上昇の「レバ主導上昇」パターン不成立
+        </div>
+      </li>
+      <li class="signal-item">
+        <div class="signal-num bull">02</div>
+        <div class="signal-body">
+          <strong>LTH Realized Price $48,000（+37%余裕）</strong>
+          長期保有者の含み益は依然大きく、パニック売りのインセンティブが低い
+        </div>
+      </li>
+      <li class="signal-item">
+        <div class="signal-num bull">03</div>
+        <div class="signal-body">
+          <strong>Leverage Ratio 0.241（過去ピーク比低水準）</strong>
+          0.30〜0.35のピーク比で低い。過剰レバレッジによる即時崩壊リスクは限定的
+        </div>
+      </li>
+      <li class="signal-item">
+        <div class="signal-num bull">04</div>
+        <div class="signal-body">
+          <strong>DXY 99.37（ドル軟調）</strong>
+          101超えていない。ドル高加速によるBTC追加下押しリスクが現時点では抑制
+        </div>
+      </li>
+      <li class="signal-item">
+        <div class="signal-num bull">05</div>
+        <div class="signal-body">
+          <strong>Exchange Inflow 横ばい</strong>
+          クジラによる大規模な取引所送付（売り準備）は現時点で未確認
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ■ 4 重要指標補足 -->
+  <div class="card neutral full-width">
+    <div class="card-eyebrow">Section 04 · Secondary Indicators</div>
+    <div class="card-title">重要指標補足分析</div>
+    <table class="ind-table">
+      <thead>
+        <tr>
+          <th>指標</th>
+          <th>値</th>
+          <th>判定</th>
+          <th class="label-col" style="width:45%">補足</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="label-col">50日SMA</td>
+          <td class="val-col data-inline">$76,200</td>
+          <td><span class="tag tag-warn">接触中</span></td>
+          <td style="font-size:12px;color:var(--text-mid)">現在価格から+$400。50日SMA割れ→週足20EMA割れの連続が加速下落トリガー</td>
+        </tr>
+        <tr>
+          <td class="label-col">週足20EMA</td>
+          <td class="val-col data-inline">$75,000</td>
+          <td><span class="tag tag-warn">直近サポート</span></td>
+          <td style="font-size:12px;color:var(--text-mid)">下方800の距離。割れると心理的・技術的に加速下落リスク</td>
+        </tr>
+        <tr>
+          <td class="label-col">Options Put/Call Ratio</td>
+          <td class="val-col data-inline">0.677</td>
+          <td><span class="tag tag-bear">逆張り弱気</span></td>
+          <td style="font-size:12px;color:var(--text-mid)">1未満＝Call優勢。Fear 28と乖離。市場がコール偏重→下落時に踏み上げリスク。弱気材料</td>
+        </tr>
+        <tr>
+          <td class="label-col">Aggregated Funding Rate</td>
+          <td class="val-col data-inline">0.0056%</td>
+          <td><span class="tag tag-neut">中立</span></td>
+          <td style="font-size:12px;color:var(--text-mid)">現物主導の売りを裏付ける。レバレッジ主導下落ではなく構造的売り圧</td>
+        </tr>
+        <tr>
+          <td class="label-col">Global Futures OI</td>
+          <td class="val-col data-inline">$57.22B</td>
+          <td><span class="tag tag-warn">大規模残存</span></td>
+          <td style="font-size:12px;color:var(--text-mid)">Leverage Ratio 0.241で過剰ではないが絶対額大。価格急落時の連鎖清算リスク存在</td>
+        </tr>
+        <tr>
+          <td class="label-col">Miner Position Index</td>
+          <td class="val-col data-inline">1.05</td>
+          <td><span class="tag tag-warn">軽微分配</span></td>
+          <td style="font-size:12px;color:var(--text-mid)">1.0超は軽微なマイナー分配。危機水準（>1.5）には未達。現在は参考程度</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="divider"></div>
+    <div class="section-heading">参考指標</div>
+    <table class="ind-table">
+      <thead>
+        <tr>
+          <th>指標</th>
+          <th>値</th>
+          <th>判定</th>
+          <th class="label-col" style="width:45%">解釈</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="label-col">MVRV</td>
+          <td class="val-col data-inline">1.41</td>
+          <td><span class="tag tag-neut">中間帯</span></td>
+          <td style="font-size:12px;color:var(--text-mid)">底圏（&lt;1.0）でも過熱（&gt;3.5）でもない。現段階では中立</td>
+        </tr>
+        <tr>
+          <td class="label-col">NUPL</td>
+          <td class="val-col data-inline">0.29</td>
+          <td><span class="tag tag-warn">Anxiety境界</span></td>
+          <td style="font-size:12px;color:var(--text-mid)">下方転換すれば不安ゾーン入り。NUPL=0到達（約$55,000）がMASKED_N計算値Tranche 1</td>
+        </tr>
+        <tr>
+          <td class="label-col">LTH Realized Price</td>
+          <td class="val-col data-inline">$48,000</td>
+          <td><span class="tag tag-bull">強固な底</span></td>
+          <td style="font-size:12px;color:var(--text-mid)">現在比-37%。LTH含み益大。売り圧は現時点で限定的</td>
+        </tr>
+        <tr>
+          <td class="label-col">Fear &amp; Greed</td>
+          <td class="val-col data-inline">28</td>
+          <td><span class="tag tag-warn">Fear</span></td>
+          <td style="font-size:12px;color:var(--text-mid)">極度の恐怖（&lt;20）未達。底打ちシグナルとして不十分</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ■ 5 リスクレンジ -->
+  <div class="card accent full-width">
+    <div class="card-eyebrow">Section 05 · Risk Range</div>
+    <div class="card-title">リスクレンジ</div>
+    <div class="risk-range-grid">
+      <div class="risk-block short">
+        <div class="risk-block-title">短期（1〜2週間）デリバ主導</div>
+        <div class="risk-row"><span class="risk-row-label">上限抵抗</span><span class="risk-row-val">$77,500</span></div>
+        <div class="risk-row"><span class="risk-row-label">直近サポ</span><span class="risk-row-val">$75,000</span></div>
+        <div class="risk-row"><span class="risk-row-label">清算集中</span><span class="risk-row-val">$73,000〜75,000</span></div>
+        <div class="risk-row"><span class="risk-row-label">スクイーズ条件</span><span class="risk-row-val text-red">ETF反転必要</span></div>
+      </div>
+      <div class="risk-block mid">
+        <div class="risk-block-title">中期（2〜6週間）トレンド主導</div>
+        <div class="risk-row"><span class="risk-row-label">上限目標</span><span class="risk-row-val">$81,300</span></div>
+        <div class="risk-row"><span class="risk-row-label">第1サポ</span><span class="risk-row-val">$68,000〜70,000</span></div>
+        <div class="risk-row"><span class="risk-row-label">第2サポ</span><span class="risk-row-val">$60,000〜65,000</span></div>
+        <div class="risk-row"><span class="risk-row-label">回復条件</span><span class="risk-row-val">ETF継続流入</span></div>
+      </div>
+      <div class="risk-block long">
+        <div class="risk-block-title">長期（3〜12ヶ月）オンチェーン主導</div>
+        <div class="risk-row"><span class="risk-row-label">NUPL=0水準</span><span class="risk-row-val">$55,000〜57,000</span></div>
+        <div class="risk-row"><span class="risk-row-label">LTH RP</span><span class="risk-row-val">$48,000</span></div>
+        <div class="risk-row"><span class="risk-row-label">回帰条件</span><span class="risk-row-val">MVRV&gt;2.0</span></div>
+        <div class="risk-row"><span class="risk-row-label">強底水準</span><span class="risk-row-val">$44,000〜45,000</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ■ 6 シナリオ -->
+  <div class="card full-width">
+    <div class="card-eyebrow">Section 06 · Scenarios × Probability × Action</div>
+    <div class="card-title">価格シナリオ比較（確率合計100%）</div>
+    <div class="scenarios-grid">
+      <!-- Bull -->
+      <div class="scenario-card bull-s">
+        <div class="scenario-label">A. 強気シナリオ</div>
+        <div class="scenario-prob">20%</div>
+        <div class="scenario-target">Target: $85,000〜$90,000</div>
+        <div class="scenario-row"><span>条件</span>ETF 3日以上連続プラス転換 + Spot CVD反転 + STH RP（$77,500）回復・維持</div>
+        <div class="scenario-row"><span>市場反応</span>ショートスクイーズ → 77,500 → 81,300（200日SMA）突破</div>
+        <div class="scenario-row"><span>崩壊条件</span>77,500回復後の再割れ（フェイクアウト確定）</div>
+        <div class="scenario-row"><span>推奨アクション</span>STH RP回復確認後に分割エントリー。77,500割れで即撤退</div>
+      </div>
+      <!-- Base -->
+      <div class="scenario-card base-s">
+        <div class="scenario-label">B. 中立シナリオ</div>
+        <div class="scenario-prob">42%</div>
+        <div class="scenario-target">Range: $72,000〜$79,000</div>
+        <div class="scenario-row"><span>条件</span>ETFフロー -$100M〜+$100M/日（中立化） + Spot CVD横ばい</div>
+        <div class="scenario-row"><span>市場反応</span>ボラティリティ縮小。方向感なし。下方リスク潜在</div>
+        <div class="scenario-row"><span>崩壊条件</span>ETFフロー再加速悪化 or マクロショック</div>
+        <div class="scenario-row"><span>推奨アクション</span>新規ポジション構築見合わせ。75,000割れを損切ラインに</div>
+      </div>
+      <!-- Bear -->
+      <div class="scenario-card bear-s">
+        <div class="scenario-label">C. 弱気シナリオ</div>
+        <div class="scenario-prob">38%</div>
+        <div class="scenario-target">Target: $60,000〜$70,000</div>
+        <div class="scenario-row"><span>条件</span>ETF流出 -$200M/日以上継続 + 50日SMA割れ + CVD低下継続</div>
+        <div class="scenario-row"><span>市場反応</span>75,000割れ → OI強制清算 → 68,000〜70,000 → 60,000〜63,000</div>
+        <div class="scenario-row"><span>崩壊条件</span>75,000明確割れ後の反発失敗</div>
+        <div class="scenario-row"><span>推奨アクション</span>リスク削減。NUPL=0（約$55,000）まで本格買い下がりを保留</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ■ 7 統合恐怖スコア -->
+  <div class="card danger">
+    <div class="card-eyebrow">Section 07 · Integrated Fear Score</div>
+    <div class="card-title">統合恐怖スコア詳細</div>
+
+    <div class="meter-wrap">
+      <div class="meter-label"><span class="meter-name">Funding Rate（0.0056%）</span><span class="meter-val">15 / 100</span></div>
+      <div class="meter-bar-bg"><div class="meter-bar-fill" style="width:15%;background:var(--green);"></div></div>
+    </div>
+    <div class="meter-wrap">
+      <div class="meter-label"><span class="meter-name">Fear &amp; Greed（28）</span><span class="meter-val">72 / 100</span></div>
+      <div class="meter-bar-bg"><div class="meter-bar-fill" style="width:72%;background:var(--red-lt);"></div></div>
+    </div>
+    <div class="meter-wrap">
+      <div class="meter-label"><span class="meter-name">ETF流出（-$2,389M / 9D）</span><span class="meter-val">78 / 100</span></div>
+      <div class="meter-bar-bg"><div class="meter-bar-fill" style="width:78%;background:var(--red);"></div></div>
+    </div>
+    <div class="meter-wrap">
+      <div class="meter-label"><span class="meter-name">STH含み損（-$900 / STH）</span><span class="meter-val">62 / 100</span></div>
+      <div class="meter-bar-bg"><div class="meter-bar-fill" style="width:62%;background:var(--amber);"></div></div>
+    </div>
+    <div class="meter-wrap">
+      <div class="meter-label"><span class="meter-name">Coinbase Premium（-0.1078%）</span><span class="meter-val">42 / 100</span></div>
+      <div class="meter-bar-bg"><div class="meter-bar-fill" style="width:42%;background:var(--gold);"></div></div>
+    </div>
+    <div class="meter-wrap">
+      <div class="meter-label"><span class="meter-name">SNSセンチメント（弱気優勢）</span><span class="meter-val">58 / 100</span></div>
+      <div class="meter-bar-bg"><div class="meter-bar-fill" style="width:58%;background:var(--amber);"></div></div>
+    </div>
+
+    <div class="divider"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.14em;color:var(--text-lt);text-transform:uppercase;margin-bottom:4px;">加重平均スコア</div>
+        <div style="font-family:var(--mono);font-size:36px;font-weight:600;color:var(--red);line-height:1;">57</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--text-lt);">/ 100</div>
+      </div>
+      <div style="max-width:200px;">
+        <div style="font-size:12.5px;color:var(--text-mid);line-height:1.5;">恐怖優勢。パニック的底打ち水準（70〜80超）は未達。カピチュレーション前段階。反発にはスコア80超からの急低下が必要。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ■ 8 DCA戦略 -->
+  <div class="card neutral">
+    <div class="card-eyebrow">Section 08 · DCA Strategy</div>
+    <div class="card-title">DCA戦略 ／ 分割買い設計</div>
+    <div style="display:flex;gap:24px;margin-bottom:18px;flex-wrap:wrap;">
+      <div>
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.14em;color:var(--text-lt);text-transform:uppercase;">推奨戦略</div>
+        <div style="font-family:var(--serif);font-size:20px;font-weight:700;color:var(--navy);">条件付き分割買い</div>
+      </div>
+      <div>
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.14em;color:var(--text-lt);text-transform:uppercase;">推奨現金比率</div>
+        <div style="font-family:var(--mono);font-size:20px;font-weight:700;color:var(--amber);">70%維持</div>
+      </div>
+      <div>
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.14em;color:var(--text-lt);text-transform:uppercase;">最大警戒価格</div>
+        <div style="font-family:var(--mono);font-size:20px;font-weight:700;color:var(--red);">$75,000</div>
+      </div>
+    </div>
+    <table class="dca-table">
+      <thead>
+        <tr>
+          <th>トランシュ</th>
+          <th>価格帯</th>
+          <th>根拠</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="dca-tranche">T-1</span></td>
+          <td><span class="dca-price">$70,000〜72,000</span></td>
+          <td class="dca-reason">直近サポート帯。週足20EMA割れ確認後の第1買い場</td>
+        </tr>
+        <tr>
+          <td><span class="dca-tranche">T-2</span></td>
+          <td><span class="dca-price">$63,000〜65,000</span></td>
+          <td class="dca-reason">2024年ブレイクアウト起点。構造的サポート</td>
+        </tr>
+        <tr>
+          <td><span class="dca-tranche">T-3</span></td>
+          <td><span class="dca-price">$55,000〜57,000</span></td>
+          <td class="dca-reason">NUPL=0水準（MASKED_N計算値）。歴史的最良積立ゾーン候補</td>
+        </tr>
+        <tr>
+          <td><span class="dca-tranche">T-4</span></td>
+          <td><span class="dca-price">$48,000〜50,000</span></td>
+          <td class="dca-reason">LTH Realized Price付近。サイクル最強底圏</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:12px;padding:10px 12px;background:rgba(140,45,53,0.06);border-radius:1px;font-size:12px;color:var(--red);">
+      ⚠️ 一括投入：❌　現在の構造弱性（STH RP・200日SMA共に上方抵抗）において一括は構造的に不合理
+    </div>
+  </div>
+
+  <!-- ■ 9 監視指標 TOP10 -->
+  <div class="card full-width">
+    <div class="card-eyebrow">Section 09 · Priority Watch List</div>
+    <div class="card-title">最重要監視指標 TOP10</div>
+    <ul class="priority-list">
+      <li class="priority-item">
+        <span class="priority-rank">01</span>
+        <span class="priority-name">ETF日次フロー</span>
+        <span class="priority-trigger">3日連続＋転換 or -$300M加速</span>
+      </li>
+      <li class="priority-item">
+        <span class="priority-rank">02</span>
+        <span class="priority-name">Spot CVD</span>
+        <span class="priority-trigger">10日ぶり反転上昇の確認</span>
+      </li>
+      <li class="priority-item">
+        <span class="priority-rank">03</span>
+        <span class="priority-name">STH RP vs BTC（$77,500）</span>
+        <span class="priority-trigger">回復持続性の確認</span>
+      </li>
+      <li class="priority-item">
+        <span class="priority-rank">04</span>
+        <span class="priority-name">週足20EMA（$75,000）</span>
+        <span class="priority-trigger">割れの有無</span>
+      </li>
+      <li class="priority-item">
+        <span class="priority-rank">05</span>
+        <span class="priority-name">200日SMA（$81,300）</span>
+        <span class="priority-trigger">戻り試験・奪回可否</span>
+      </li>
+      <li class="priority-item">
+        <span class="priority-rank">06</span>
+        <span class="priority-name">Coinbase Premium</span>
+        <span class="priority-trigger">0%超への転換</span>
+      </li>
+      <li class="priority-item">
+        <span class="priority-rank">07</span>
+        <span class="priority-name">Funding Rate</span>
+        <span class="priority-trigger">0.01%超＋OI増加の組み合わせ</span>
+      </li>
+      <li class="priority-item">
+        <span class="priority-rank">08</span>
+        <span class="priority-name">Global OI（$57.22B）</span>
+        <span class="priority-trigger">縮小 or 拡大方向</span>
+      </li>
+      <li class="priority-item">
+        <span class="priority-rank">09</span>
+        <span class="priority-name">Stablecoin Dominance</span>
+        <span class="priority-trigger">10%割れ（資金回帰シグナル）</span>
+      </li>
+      <li class="priority-item">
+        <span class="priority-rank">10</span>
+        <span class="priority-name">US10Y / DXY</span>
+        <span class="priority-trigger">10Y&gt;4.8% or DXY&gt;101 で下方圧力強化</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ■ 10 重要イベント -->
+  <div class="card accent">
+    <div class="card-eyebrow">Section 10 · Key Events (30 Days)</div>
+    <div class="card-title">今後30日の最重要イベント</div>
+    <div class="event-list">
+      <div class="event-item">
+        <span class="event-date">5月下旬</span>
+        <span class="event-name">米PCEデフレーター</span>
+        <span class="event-impact-label imp-high">HIGH</span>
+      </div>
+      <div class="event-item">
+        <span class="event-date">5月下旬</span>
+        <span class="event-name">FOMC議事録公開</span>
+        <span class="event-impact-label imp-high">HIGH</span>
+      </div>
+      <div class="event-item event-impact-high">
+        <span class="event-date">6月第1金</span>
+        <span class="event-name">米雇用統計</span>
+        <span class="event-impact-label imp-max">MAX</span>
+      </div>
+      <div class="event-item event-impact-high">
+        <span class="event-date">6月11〜12日</span>
+        <span class="event-name">次回FOMC（利下げ継続 or 停止判断）</span>
+        <span class="event-impact-label imp-max">MAX</span>
+      </div>
+      <div class="event-item">
+        <span class="event-date">継続監視</span>
+        <span class="event-name">イラン情勢・ホルムズ海峡（原油→CPI→Fed経路）</span>
+        <span class="event-impact-label imp-high">HIGH</span>
+      </div>
+      <div class="event-item event-impact-high">
+        <span class="event-date">週次</span>
+        <span class="event-name">ETF週次フロー（価格の直接トリガー）</span>
+        <span class="event-impact-label imp-max">MAX</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ■ 11 長期投資適性 -->
+  <div class="card">
+    <div class="card-eyebrow">Section 11 · Long-Term Investment Suitability</div>
+    <div class="card-title">長期投資適性分析</div>
+    <div style="margin-bottom:16px;">
+      <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-lt);margin-bottom:4px;">現在のゾーン判定</div>
+      <div style="font-family:var(--serif);font-size:22px;font-weight:700;color:var(--amber);">分割買いゾーン（慎重）</div>
+    </div>
+    <p class="prose">NUPL 0.29は底圏（&lt;0）未達。STH RP割れ継続でETF流出が停止していない現在、「積立ゾーン」の条件は未成立。ただしLTH RP（$48,000）からの上方距離が大きく、長期的な価値破壊段階ではない。</p>
+    <p class="prose" style="margin-top:8px;"><strong>推奨：</strong>NUPL=0水準（$55,000〜57,000）を第1トランシュ目標とした分割買い設計。現時点での一括投入は構造的に不合理。</p>
+  </div>
+
+  <!-- ■ 12 サイクル位置 -->
+  <div class="card">
+    <div class="card-eyebrow">Section 12 · Cycle Position Analysis</div>
+    <div class="card-title">サイクル位置分析</div>
+    <div class="cycle-bars">
+      <div class="cycle-row">
+        <span class="cycle-row-label">半減期後経過</span>
+        <div class="meter-bar-bg" style="margin:0;flex:1;">
+          <div class="meter-bar-fill" style="width:55%;background:var(--gold);"></div>
+        </div>
+        <span class="cycle-row-val">約13ヶ月</span>
+      </div>
+      <div class="cycle-row">
+        <span class="cycle-row-label">ATH調整率</span>
+        <div class="meter-bar-bg" style="margin:0;flex:1;">
+          <div class="meter-bar-fill" style="width:30%;background:var(--amber);"></div>
+        </div>
+        <span class="cycle-row-val">-29.7%</span>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <p class="prose"><strong>サイクル段階：</strong>中間調整〜分配移行期。2020年半減期後13ヶ月目は同価格帯で推移後に急騰した事例あり。ただし当時はETF構造が不在で比較には限界あり。</p>
+    <p class="prose" style="margin-top:6px;">2021年サイクルの中間調整（-53%）より浅い。構造的には中間調整の範囲内だが、ETF依存構造が過去との相違点として重要。</p>
+  </div>
+
+  <!-- ■ 13 長期期待値 -->
+  <div class="card full-width">
+    <div class="card-eyebrow">Section 13 · Long-Term Expected Value</div>
+    <div class="card-title">長期期待値分析</div>
+    <table class="ind-table">
+      <thead>
+        <tr>
+          <th style="width:20%">時間軸</th>
+          <th style="width:30%">想定レンジ</th>
+          <th style="width:20%">上昇余地</th>
+          <th style="width:30%">備考</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="label-col">3年（2029年）</td>
+          <td class="data-inline" style="font-size:13px;color:var(--green);font-weight:700;">$150,000〜$220,000</td>
+          <td class="data-inline text-green">+96〜+187%</td>
+          <td style="font-size:12px;color:var(--text-mid);">最大下落余地-41%（LTH RP $48K）。R/R比2:1超</td>
+        </tr>
+        <tr>
+          <td class="label-col">5年（2031年）</td>
+          <td class="data-inline" style="font-size:13px;color:var(--green);font-weight:700;">$200,000〜$350,000</td>
+          <td class="data-inline text-green">+161〜+357%</td>
+          <td style="font-size:12px;color:var(--text-mid);">参考値。半減期サイクル継続を前提</td>
+        </tr>
+        <tr>
+          <td class="label-col">最大下落余地</td>
+          <td class="data-inline text-red" style="font-size:13px;font-weight:700;">$44,000〜$48,000</td>
+          <td class="data-inline text-red">-41〜-43%</td>
+          <td style="font-size:12px;color:var(--text-mid);">LTH RP付近。歴史的サポート水準</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:12px;padding:12px 14px;background:rgba(28,41,64,0.05);border-radius:1px;font-size:12px;color:var(--text-mid);">
+      リスクリワード（3年）: 最低ケース -41% vs 最低上昇ケース +96%。<strong style="color:var(--navy);">2:1超の非対称性は存在するが、現在の構造弱性を無視したエントリーは期待値を毀損する。</strong>
+    </div>
+  </div>
+
+  <!-- ■ 14 脆弱性評価 -->
+  <div class="card danger full-width">
+    <div class="card-eyebrow">Section 14 · Market Structure Vulnerability</div>
+    <div class="card-title">市場構造脆弱性評価　―　総合判定：<span style="color:var(--red);">脆弱</span></div>
+    <div class="vuln-grid">
+      <div class="vuln-item">
+        <div class="vuln-axis">流動性の質</div>
+        <div class="vuln-state text-red">劣化中</div>
+        <div class="vuln-judge">ETF引き揚げ×Spot CVD低下が同時進行</div>
+      </div>
+      <div class="vuln-item">
+        <div class="vuln-axis">レバレッジ依存度</div>
+        <div class="vuln-state text-gold">中程度リスク</div>
+        <div class="vuln-judge">Leverage Ratio 0.241（中程度）、Funding中立</div>
+      </div>
+      <div class="vuln-item">
+        <div class="vuln-axis">ETF依存度</div>
+        <div class="vuln-state text-red">高脆弱</div>
+        <div class="vuln-judge">限界的買い手として機能停止中</div>
+      </div>
+      <div class="vuln-item">
+        <div class="vuln-axis">現物需要の実在性</div>
+        <div class="vuln-state text-red">需要不在</div>
+        <div class="vuln-judge">Coinbase Premium負×CVD低下が一致</div>
+      </div>
+      <div class="vuln-item">
+        <div class="vuln-axis">米国資本依存度</div>
+        <div class="vuln-state text-red">高依存・高リスク</div>
+        <div class="vuln-judge">Premium負×ETF流出が価格を直接規定</div>
+      </div>
+      <div class="vuln-item">
+        <div class="vuln-axis">クジラ集中度</div>
+        <div class="vuln-state text-gold">中程度</div>
+        <div class="vuln-judge">Exchange Inflow横ばい（大規模売りは未確認）</div>
+      </div>
+      <div class="vuln-item">
+        <div class="vuln-axis">LTH売却圧</div>
+        <div class="vuln-state text-green">現時点低リスク</div>
+        <div class="vuln-judge">LTH RP $48K、含み益大。売りインセンティブ低</div>
+      </div>
+      <div class="vuln-item">
+        <div class="vuln-axis">マクロ耐性</div>
+        <div class="vuln-state text-red">低耐性</div>
+        <div class="vuln-judge">US10Y 4.674%（高金利）、DXY 99.37</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ■ 15 崩壊トリガー -->
+  <div class="card danger">
+    <div class="card-eyebrow">Section 15 · Cascade Trigger Analysis</div>
+    <div class="card-title">崩壊トリガー分析</div>
+    <div class="cascade-chain">
+      <div class="cascade-step">
+        <div class="cascade-line">
+          <div class="cascade-dot" style="background:var(--amber);"></div>
+          <div class="cascade-line-seg"></div>
+        </div>
+        <div class="cascade-content">
+          <div class="cascade-price">$75,000 割れ（週足20EMA）</div>
+          <div class="cascade-desc">OI連鎖清算第1波（推定$5〜8B）。ロング密集帯に突入。心理的サポート喪失。</div>
+        </div>
+      </div>
+      <div class="cascade-step">
+        <div class="cascade-line">
+          <div class="cascade-dot" style="background:var(--amber);"></div>
+          <div class="cascade-line-seg"></div>
+        </div>
+        <div class="cascade-content">
+          <div class="cascade-price">$72,000〜$73,000</div>
+          <div class="cascade-desc">ロング密集帯（ヒートマップ推定）。第2清算波。STH含み損拡大でパニック売り誘発。</div>
+        </div>
+      </div>
+      <div class="cascade-step">
+        <div class="cascade-line">
+          <div class="cascade-dot" style="background:var(--red);"></div>
+          <div class="cascade-line-seg"></div>
+        </div>
+        <div class="cascade-content">
+          <div class="cascade-price">$68,000〜$70,000</div>
+          <div class="cascade-desc">ETF売り加速。資産運用会社のリバランス売りが強制的に発動する可能性。</div>
+        </div>
+      </div>
+      <div class="cascade-step">
+        <div class="cascade-line">
+          <div class="cascade-dot" style="background:var(--red);"></div>
+          <div class="cascade-line-seg"></div>
+        </div>
+        <div class="cascade-content">
+          <div class="cascade-price">$60,000〜$63,000</div>
+          <div class="cascade-desc">STHカピチュレーション本格化。ETF資産運用会社リスク管理売り継続。</div>
+        </div>
+      </div>
+      <div class="cascade-step">
+        <div class="cascade-line">
+          <div class="cascade-dot" style="background:#5C0A10;"></div>
+        </div>
+        <div class="cascade-content">
+          <div class="cascade-price">$55,000〜$57,000（NUPL=0）</div>
+          <div class="cascade-desc">市場全体の投降水準。MASKED_Nフレームワーク上のTranche 1エントリーゾーン。歴史的積立適地。</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:8px;padding:12px 14px;background:rgba(140,45,53,0.06);border:1px solid rgba(140,45,53,0.15);border-radius:1px;">
+      <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--red);margin-bottom:4px;">最も危険な下落シナリオ（確率15〜20%）</div>
+      <div style="font-size:12px;color:var(--text-mid);line-height:1.6;">イラン情勢悪化 → 原油急騰 → 米CPI再加速 → 6月FOMC利下げ停止確定 → DXY101超 → US10Y 4.9%超 → ETFフロー-$400M/日加速 → 75,000割れ → OI連鎖清算 → 68,000 → ETF強制売り → 63,000 → STHカピチュレーション → NUPL=0</div>
+    </div>
+  </div>
+
+  <!-- ■ 16 市場耐久力 -->
+  <div class="card full-width">
+    <div class="card-eyebrow">Section 16 · Market Durability Analysis</div>
+    <div class="card-title">市場耐久力分析（各水準での影響評価）</div>
+    <table class="dur-table">
+      <thead>
+        <tr>
+          <th>水準</th>
+          <th>LTH行動</th>
+          <th>マイナーストレス</th>
+          <th>カピチュレーション</th>
+          <th>強制清算</th>
+          <th>ETF売り</th>
+          <th>市場心理</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="level">$60,000</span></td>
+          <td>保有継続（含み益+25%）</td>
+          <td>軽微増加</td>
+          <td>STH中心に部分発生</td>
+          <td>OI中程度縮小</td>
+          <td>加速可能性高</td>
+          <td>F&amp;G &lt; 20（極度恐怖）</td>
+        </tr>
+        <tr>
+          <td><span class="level">$55,000</span></td>
+          <td>保有維持（含み益+15%）</td>
+          <td>採掘コスト接近</td>
+          <td>STH本格化</td>
+          <td>OI 30〜40%消滅</td>
+          <td>大規模流出</td>
+          <td>パニック的底圏</td>
+        </tr>
+        <tr>
+          <td><span class="level">$50,000</span></td>
+          <td>一部LTH売り転換の兆候</td>
+          <td>マイナー高ストレス</td>
+          <td>市場全体投降</td>
+          <td>OI大幅削減</td>
+          <td>純資産実質減少</td>
+          <td>投降局面</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:12px;padding:10px 14px;background:rgba(45,90,61,0.05);border-radius:1px;font-size:12px;color:var(--text-mid);">
+      <strong style="color:var(--green);">$55,000水準：</strong>NUPL=0・MASKED_NフレームワークTranche 1（$54,559〜$55,000）と整合。歴史的に「最良の積立エントリーゾーン」となる可能性が最も高い。$50,000割れは2024年半減期前価格への回帰でLTH防衛買い発動期待。
+    </div>
+  </div>
+
+  <!-- ■ 17 最終結論 -->
+  <div class="full-width">
+    <div class="summary-box">
+      <div class="final-verdict-pill">Final Verdict · 待機</div>
+      <div class="summary-verdict">現在の結論：新規エントリー見合わせ</div>
+      <div class="summary-body">
+        市場は<strong>200日SMA下・STH RP下・ETF流出継続</strong>の三重構造的弱性を抱える。Funding中立は「過剰レバレッジによる即時崩壊」を否定するが、現物主導の売りトレンドが継続している点で底入れの必要条件は未成立。<br><br>
+        <strong>次の行動トリガー：</strong><br>
+        ① 上方：STH RP（$77,500）をETF流入転換と共に回復 → 強気シナリオ始動<br>
+        ② 下方：$75,000（週足20EMA）割れ → 弱気シナリオ確定。次の買いゾーンは$68,000〜70,000、および$55,000〜57,000（NUPL=0）
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main-body -->
+
+<!-- ── FOOTER ── -->
+<footer class="report-footer">
+  <div>
+    <div class="footer-brand">MASKED_N</div>
+    <div style="margin-top:4px;">BTC Market Structure Analysis · 2026.05.20</div>
+  </div>
+  <div class="footer-reliability">
+    <div class="rel-item"><span class="tag tag-a">A</span> 直接取得（価格系・ETF・デリバ）</div>
+    <div class="rel-item"><span class="tag tag-b">B</span> 推定値（MVRV・NUPL・STH RP）</div>
+    <div class="rel-item"><span class="tag tag-c">C</span> 未取得（Glassnode有料指標）</div>
+  </div>
+  <div style="text-align:right;color:#4A5A6A;">
+    本レポートは投資助言ではありません<br>
+    For research purposes only
+  </div>
+</footer>
+
+</body>
+</html>
